@@ -74,7 +74,10 @@ C_LoadModule(const char *mspec, CK_FUNCTION_LIST_PTR_PTR funcs)
 		sc_dlsym(mod->handle, "C_GetInterface");
 	if (c_get_interface) {
 		/* Get default PKCS #11 interface */
-		rv = c_get_interface((CK_UTF8CHAR_PTR) "PKCS 11", NULL, &mod->interface, 0);
+		CK_VERSION ver;
+		ver.major = 3;
+		ver.minor = 2;
+		rv = c_get_interface((CK_UTF8CHAR_PTR) "PKCS 11", &ver, &mod->interface, 0);
 		if (rv == CKR_OK) {
 			/* PKCS#11 2.* compatible API */
 			mod->function_list = mod->interface->pFunctionList;
