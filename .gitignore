@@ -167,3 +167,8 @@ src/tests/fuzzing/fuzz_scconf_parse_string
 openssl_arm64
 openssl_bin
 openpace_bin
+
+.vs
+Debug/
+Release/
+*.user
